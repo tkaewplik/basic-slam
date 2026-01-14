@@ -1,0 +1,22 @@
+# Build artifacts
+build/
+cmake-build-*/
+
+# IDEs
+.vscode/
+.idea/
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+*.md
+
+# Data files
+data/*
+!data/.gitkeep
+
+# Test files
+*.ply
+test_*.mp4

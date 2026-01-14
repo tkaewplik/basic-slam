@@ -1,0 +1,51 @@
+# Build directories
+build/
+cmake-build-*/
+
+# Compiled Object files
+*.o
+*.obj
+*.so
+*.dylib
+*.dll
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+slam_project
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+!CMakeLists.txt
+
+# Testing
+Testing/
+CTestTestfile.cmake
+
+# Data files (user-added videos, etc.)
+data/*.mp4
+data/*.avi
+data/*.mov
+data/*.mkv
+data/*.bag
+
+# Documentation
+*.pdf
+*.dvi
+*.aux
+*.log
