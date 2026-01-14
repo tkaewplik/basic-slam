@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  slam:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: slam-project:latest
+    container_name: slam_container
+
+    # Mount data directory for video input/output
+    volumes:
+      - ./data:/data
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+
+    # Environment variables
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+
+    # Network mode for X11 display
+    network_mode: host
+
+    # Allow access to display
+    privileged: true
+
+    # Command to run (override with docker-compose run)
+    command: --help
+    # Devices (for camera access if needed)
+    # devices:
+    #   - /dev/video0:/dev/video0
+
+    # Development service with source code mounted
+  slam-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder
+    image: slam-project:dev
+    container_name: slam_dev_container
+
+    volumes:
+      - ./data:/data
+      - ./:/app
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+
+    environment:
+      - DISPLAY=${DISPLAY}
+
+    network_mode: host
+    privileged: true
+
+    # Keep container running for development
+    command: tail -f /dev/null
