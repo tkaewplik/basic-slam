@@ -4,7 +4,7 @@
 namespace slam {
 
 Visualizer::Visualizer(const std::string &windowName)
-    : windowName_(windowName), usePangolin_(false), autoRotation_(false) {
+    : windowName_(windowName), usePangolin_(false), autoRotation_(false), d_cam_(nullptr) {
 #ifdef USE_PANGOLIN
   usePangolin_ = true;
 #endif

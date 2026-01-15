@@ -63,8 +63,11 @@ add_executable(slam_project src/main.cpp)
 target_link_libraries(slam_project slam_lib)
 
 # Enable testing
-enable_testing()
-add_subdirectory(tests)
+option(BUILD_TESTING "Build tests" ON)
+if(BUILD_TESTING)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
 
 # Installation rules
 install(TARGETS slam_project slam_lib

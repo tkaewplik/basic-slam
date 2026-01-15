@@ -1,6 +1,8 @@
 #include "VideoProcessor.h"
 #include <gtest/gtest.h>
 #include <opencv2/opencv.hpp>
+#include <fstream>
+#include <cstdio>
 
 using namespace slam;
 
@@ -50,7 +52,7 @@ TEST_F(VideoProcessorTest, OpenVideoFileSucceeds) {
   VideoProcessor vp(testVideoPath);
 
   // Skip if video creation failed
-  if (!std::ifstream(testVideoPath).good()) {
+  if (!std::ifstream(testVideoPath.c_str()).good()) {
     GTEST_SKIP() << "Could not create test video file";
   }
 
@@ -69,7 +71,7 @@ TEST_F(VideoProcessorTest, OpenInvalidFileFailsGracefully) {
 TEST_F(VideoProcessorTest, GetNextFrameReturnsFrames) {
   VideoProcessor vp(testVideoPath);
 
-  if (!std::ifstream(testVideoPath).good()) {
+  if (!std::ifstream(testVideoPath.c_str()).good()) {
     GTEST_SKIP() << "Could not create test video file";
   }
 
@@ -88,7 +90,7 @@ TEST_F(VideoProcessorTest, GetNextFrameReturnsFrames) {
 TEST_F(VideoProcessorTest, GetFrameCountReturnsCorrectValue) {
   VideoProcessor vp(testVideoPath);
 
-  if (!std::ifstream(testVideoPath).good() || !vp.open()) {
+  if (!std::ifstream(testVideoPath.c_str()).good() || !vp.open()) {
     GTEST_SKIP() << "Could not create/open test video file";
   }
 
@@ -113,7 +115,7 @@ TEST_F(VideoProcessorTest, CameraMatrixCanBeSetAndRetrieved) {
 TEST_F(VideoProcessorTest, ResetGoesBackToBeginning) {
   VideoProcessor vp(testVideoPath);
 
-  if (!std::ifstream(testVideoPath).good() || !vp.open()) {
+  if (!std::ifstream(testVideoPath.c_str()).good() || !vp.open()) {
     GTEST_SKIP() << "Could not create/open test video file";
   }
 

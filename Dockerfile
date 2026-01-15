@@ -16,6 +16,13 @@ RUN apt-get update && apt-get install -y \
     libopencv-dev \
     libopencv-contrib-dev \
     libglew-dev \
+    libepoxy-dev \
+    libx11-dev \
+    libgl1-mesa-dev \
+    libxkbcommon-dev \
+    libwayland-dev \
+    libxrandr-dev \
+    libxi-dev \
     libpython3-dev \
     python3-numpy \
     && rm -rf /var/lib/apt/lists/*
@@ -25,7 +32,7 @@ WORKDIR /tmp
 RUN git clone --recursive https://github.com/stevenlovegrove/Pangolin.git && \
     cd Pangolin && \
     mkdir build && cd build && \
-    cmake .. && \
+    cmake -DBUILD_PANGOLIN_PYTHON=OFF .. && \
     make -j$(nproc) && \
     make install && \
     cd /tmp && rm -rf Pangolin
@@ -43,7 +50,7 @@ COPY tests/ ./tests/
 
 # Build the project
 RUN mkdir -p build && cd build && \
-    cmake -DCMAKE_BUILD_TYPE=Release .. && \
+    cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF .. && \
     make -j$(nproc)
 
 # Stage 3: Runtime image
@@ -66,7 +73,7 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy Pangolin libraries from builder
-COPY --from=builder /usr/local/lib/libpangolin* /usr/local/lib/
+COPY --from=builder /usr/local/lib/libpango* /usr/local/lib/
 COPY --from=builder /usr/local/include/pangolin /usr/local/include/pangolin
 
 # Copy built application

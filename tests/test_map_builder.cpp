@@ -2,6 +2,8 @@
 #include <Eigen/Core>
 #include <gtest/gtest.h>
 #include <opencv2/opencv.hpp>
+#include <fstream>
+#include <cstdio>
 
 using namespace slam;
 
@@ -121,7 +123,7 @@ TEST_F(MapBuilderTest, SaveMapCreatesFile) {
   EXPECT_TRUE(success);
 
   // Check if file exists
-  std::ifstream file(filename);
+  std::ifstream file(filename.c_str());
   EXPECT_TRUE(file.good());
   file.close();
 

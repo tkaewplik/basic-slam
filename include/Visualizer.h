@@ -79,7 +79,7 @@ private:
 
 #ifdef USE_PANGOLIN
   std::unique_ptr<pangolin::OpenGlRenderState> s_cam_;
-  std::unique_ptr<pangolin::View> d_cam_;
+  pangolin::View* d_cam_;
 
   // Pangolin-specific rendering
   void renderWithPangolin(const std::vector<Point3D> &mapPoints,
